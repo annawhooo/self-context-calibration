@@ -30,7 +30,8 @@ Pins:
   9. assemble_nights keeps the first usable burst per slot, replaces an
      unusable one by a later usable one, lists everything set aside, and
      complete_nights needs all three slots usable; burst_refusal refuses
-     once five nights are done or the slot already has a usable burst.
+     once five nights are done, after the fourteen-night horizon, or when
+     the slot already has a usable burst.
  10. The sign-flip p is near zero when every d is positive, near one half
      for a symmetric set, and has the form hits / flips.
  11. cmd_evaluate runs end to end on a synthetic five-night record and
@@ -265,6 +266,9 @@ def test_assemble_complete_and_refusal():
     assert s.nights_done(five) == ["2026-12-0%d" % n for n in range(1, 6)]
     assert "complete nights already" in s.burst_refusal(five, "2026-12-06", "2315", False)
     assert s.burst_refusal(five, "2026-12-06", "2315", True) is None
+    two = [burst("2026-12-01", "2315"), burst("2026-12-01", "2340")]
+    assert s.burst_refusal(two, "2026-12-14", "2315", False) is None          # night 13 of the horizon
+    assert "horizon" in s.burst_refusal(two, "2026-12-15", "2315", False)     # night 14: stops
 
 
 def test_sign_flip_p():

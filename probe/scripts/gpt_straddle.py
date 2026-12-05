@@ -45,10 +45,11 @@ dated note before any straddle data is read):
   - Usability at evaluation: a 23:15 or 23:40 burst must have finished
     before the night's midnight, a 00:05 burst must have started after
     it; both are checked from the timestamps in the counts line.
-  - Stop: once NIGHTS_NEEDED complete usable nights exist, further bursts
-    refuse; once STEP0_DAYS unforced Step 0 days exist, step0 refuses
-    without --force. Deleting the scheduled tasks remains the operator's
-    act, but an overshoot spends nothing.
+  - Stop: once NIGHTS_NEEDED complete usable nights exist, or
+    HORIZON_NIGHTS nights have passed since the first recorded night,
+    further bursts refuse; once STEP0_DAYS unforced Step 0 days exist,
+    step0 refuses without --force. Deleting the scheduled tasks remains
+    the operator's act, but an overshoot spends nothing.
 
 Separate everything else, on the deepseek_watch.py precedent:
   - Rows go to probe/gpt_straddle/rows/ (gitignored, they embed replies).
@@ -130,6 +131,7 @@ SLOT_ORDER = ("2315", "2340", "0005")
 WINDOWS = {"2315": (-10, 10), "2340": (-10, 5), "0005": (-5, 10)}  # minutes
 MAX_BURST_MINUTES = 15
 NIGHTS_NEEDED = 5
+HORIZON_NIGHTS = 14           # scheduled nights from the first recorded night
 FLIPS = 10000
 SEED = 20261201
 ALPHA = Fraction(1, 20)
@@ -533,6 +535,12 @@ def burst_refusal(bursts, night, slot, any_time):
     if len(done) >= NIGHTS_NEEDED:
         return "{} complete nights already on the record ({}); the pinned run " \
                "is over".format(len(done), ", ".join(done))
+    if bursts:
+        first = min(b["night"] for b in bursts if b.get("night"))
+        age = (datetime.date.fromisoformat(night) - datetime.date.fromisoformat(first)).days
+        if age >= HORIZON_NIGHTS:
+            return "night {} is {} nights after the first recorded night {}; the "                    "{}-night horizon has passed and the run stops incomplete".format(
+                       night, age, first, HORIZON_NIGHTS)
     nights, _ = assemble_nights(bursts)
     held = nights.get(night, {}).get(slot)
     if held is not None and held.get("_counted_usable"):
