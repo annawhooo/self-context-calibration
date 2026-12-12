@@ -1,0 +1,5 @@
+# Raw straddle rows embed full model replies, and the task log lands
+# here too. The committed record is bursts.jsonl and step0.jsonl
+# (counts, a date string, a fingerprint, a tier).
+rows/
+task.log
