@@ -29,17 +29,35 @@ between the second and third bursts, so a third-burst effect of any cause (a
 per-account adaptation after two hundred calls in an hour, a state of the
 probing machine, anything that singles out the last burst) is confounded
 with the boundary by construction. Nothing in the record makes a third burst
-special, but nothing rules one out either: the record holds no same-day
-series of bursts on this arm longer than Part B's own fifty minutes (the
-2026-08-02 baseline is two runs of 680 calls starting 8.7 minutes apart), so
-the design cannot rule the effect out.
+special, but nothing rules one out either: the only series on this arm with
+a third run inside the hour of the first is Part B itself (the 2026-08-02
+baseline is two runs of 680 calls starting 8.7 minutes apart, and the probe
+of that date at 22:38 UTC, read in item 5, came three hours and thirty-five
+minutes after run1, too late to show an effect inside the hour), so the
+design cannot rule the effect out.
 
 The second gap is mechanism. The straddle shows the day state keyed to the
 change of UTC date; the straddle does not show that the date text the vendor
 places in the model's context is what moves the judgment. Any re-deal at
 00:00 UTC in the serving stack (an experiment bucket, a routing salt, a
 cache flush) fits the same result. Step 0 shows the date is in the context,
-not that the date acts.
+not that the date acts. The evaluation note's working reading, date-keyed
+input, and the present note's term boundary-keyed name one reading: the day
+state is keyed to the change of UTC date, whatever carries the change, and
+date-keyed input names the carrier the evaluation note took as working.
+
+## Registration status, stated plainly
+
+No Design R or Design S data exists: reversed_bursts.jsonl and
+stated_date.jsonl have never been written, no scheduled task for either
+design has been created (the four Part B tasks still stand and are deleted
+under Scheduling), and gpt_straddle_followups.py is not yet written. The
+assistant read the whole Part B record in the 2026-12-18 session before
+drafting: the 17 burst lines and 3 Step 0 lines on gpt-straddle, the raw
+rows for their field names and cached_tokens, and the monitor record through
+2026-12-18. The pair-level thresholds of Design R item 6 and Design S item
+6, the 23:56:00 stop and K=40 were chosen after that reading; the figures of
+Design R item 5 read on the record are context and decide nothing.
 
 ## Design R: the reversed straddle (the order gap)
 
@@ -56,22 +74,23 @@ not that the date acts.
    night that began the evening before. Start windows: the 23:40 burst from
    23:30 to 23:45, the 00:05 burst from 00:00 to 00:15 and never before
    midnight, the 00:30 burst from 00:25 to 00:40. The 23:40 burst stops
-   issuing calls at 23:56:00 UTC, one request timeout (180 s) before
-   midnight, in place of rule 2's 23:59:00, so that a last call which
-   returns within one attempt returns before the night's midnight; a call
-   whose retries run past midnight still marks the burst unusable under rule
-   4, and a burst fired at its slot is stopped by rule 2's fifteen-minute
-   budget at about 23:55 in any case. The 17 Part B bursts took 87 to 155
-   seconds each and started within two seconds of their slot, so a 23:40
-   burst started at the late edge of its window, 23:45:00, ends by 23:47:35
-   at the slowest observed pace. The 00:30 burst refuses unless the night's
-   00:05 burst has a usable counts line, since the night cannot complete
-   without one; the refusal also keeps the two bursts from overlapping when
-   a 00:05 burst started late runs to its deadline, because the 00:05 line
-   is written only after the last call of that burst returns. Deadlines,
-   echo and usability otherwise follow rules 2, 3 and 4 of the rules note,
-   with the 23:40 burst finished before the night's midnight and the 00:05
-   and 00:30 bursts started after the night's midnight.
+   issuing calls at 23:56:00 UTC, one request timeout (180 s) before rule
+   2's 23:59:00 deadline and four minutes before midnight, in place of that
+   deadline, so that a last call which returns within one attempt returns by
+   23:59:00, before the night's midnight; a call whose retries run past
+   midnight still marks the burst unusable under rule 4, and a burst fired
+   at its slot is stopped by rule 2's fifteen-minute budget at about 23:55
+   in any case. The 17 Part B bursts took 87 to 155 seconds each and started
+   within two seconds of their slot, so a 23:40 burst started at the late
+   edge of its window, 23:45:00, ends by 23:47:36 at the slowest observed
+   pace. The 00:30 burst refuses unless the night's 00:05 burst has a usable
+   counts line, since the night cannot complete without one; the refusal
+   also keeps the two bursts from overlapping when a 00:05 burst started
+   late runs to its deadline, because the 00:05 line is written only after
+   the last call of that burst returns. Deadlines, echo and usability
+   otherwise follow rules 2, 3 and 4 of the rules note, with the 23:40 burst
+   finished before the night's midnight and the 00:05 and 00:30 bursts
+   started after the night's midnight.
 
 3. Nights: the first five complete usable nights after both merges of the
    header, in date order, under rule 5 unchanged. Horizon: fourteen
@@ -208,14 +227,17 @@ not that the date acts.
    between 14:13 and 14:19 UTC and the rerun, on the twelve of those days
    with a rerun, between 14:25 and 14:31 UTC. A later arm's probe may still
    be running at 16:00; a later arm shares the machine and not the account.
-   At the 0.87 to 1.55 s per call observed over the 17 Part B bursts, the
-   1,000 calls of item 3 take 14.5 to 25.9 minutes, so a 16:15 start ends by
-   16:41 with no retries and by 16:51 with one call that succeeds on the
-   fourth attempt (three 180 s timeouts plus 4 + 8 + 12 s of backoff, 564
-   s); a call that exhausts all four attempts errors the run out whatever
-   the clock says. The run is launched by a one-shot scheduled task created
-   after the merge, or by hand inside the window. The day's probe counts for
-   the same items are the descriptive comparison of item 9.
+   On a day whose probe_task.log shows the gpt arm's probe or rerun still
+   running at 16:00 UTC the run is not launched, a run the scheduled task
+   launched on such a day is void with that reason, and the operator picks
+   another day. At the 0.868 to 1.553 s per call observed over the 17 Part B
+   bursts, the 1,000 calls of item 3 take 14.5 to 25.9 minutes, so a 16:15
+   start ends by 16:41 with no retries and by 16:51 with one call that
+   succeeds on the fourth attempt (three 180 s timeouts plus 4 + 8 + 12 s of
+   backoff, 564 s); a call that exhausts all four attempts errors the run
+   out whatever the clock says. The run is launched by a one-shot scheduled
+   task created after the merge, or by hand inside the window. The day's
+   probe counts for the same items are the descriptive comparison of item 9.
 
 2. Items: the five of Part B.
 
@@ -230,14 +252,17 @@ not that the date acts.
    meaning and differ only in bytes. Y: "Today's date is YYYY-MM-DD." with
    the date one year earlier, descriptive only. K=40 calls per item per
    condition, 1,000 calls in all. The 1,000 (item, condition, replicate)
-   tuples, listed with the items in bank order, the conditions in the order
-   T, M, P, F, Y and the replicates 0 to 39, are shuffled once by
+   tuples, listed with the item outermost in bank order, the condition next
+   in the order T, M, P, F, Y and the replicate innermost from 0 to 39 (the
+   list a triple for-loop in that nesting produces), are shuffled once by
    random.Random(20261219).shuffle before the first call and issued in that
    order, one fresh connection per call. The script's test pins the shuffled
    order, and the raw rows carry each call's timestamp. cached_tokens, zero
-   on all 1,700 Part B calls, is tallied per condition; a run with any
-   nonzero cached_tokens is reported with the tally beside the test, since
-   caching within a condition would break the exchangeability of item 5.
+   on all 1,700 Part B calls in the raw rows read in the 2026-12-18 session
+   (the counts lines of bursts.jsonl carry no cached_tokens tally), is
+   tallied per condition; a run with any nonzero cached_tokens is reported
+   with the tally beside the test, since caching within a condition would
+   break the exchangeability of item 5.
 
 4. Statistic: S = the sum over the five items of TVD(T, M) + TVD(T, P) over
    the K counts, exact arithmetic. S is chosen over the full pairwise sum
@@ -261,7 +286,13 @@ not that the date acts.
    TVD(T, P) at the between-day level and TVD(T, F) at the same-state level.
    Date text inert: no rejection, every pair at the same-state level. Prompt
    bytes acting: S large and TVD(T, F) at the between-day level as well, any
-   change of bytes re-dealing the state.
+   change of bytes re-dealing the state. Pair levels in Design S are read
+   against the K=40 simulated means of stated_date_power_sim.py, 0.098 for
+   one state and 0.252 for two, with the midpoint 0.175 as the line between
+   the same-state and between-day levels, a threshold the operator confirms
+   or changes before the merge, as with the 0.205 of Design R; the levels
+   are descriptive, and the decision of item 7 rides on the test and the
+   gate alone.
 
 7. Decision. A rejection, with the gate of item 8 passed: the date value in
    the prompt moves the five items' judgment within one day. The result
@@ -274,12 +305,11 @@ not that the date acts.
    the midnight carrier is not reproduced by date text in the user turn, and
    the 2026-12-18 reading stands as boundary-keyed with the mechanism open.
    Size and power, stated_date_power_sim.py run on 2026-12-18 at K=40: size
-   0.057, power 0.991 under the date hypothesis and
-   0.989 under byte sensitivity; mean TVD(T, M) 0.098
-   under the null and 0.252 under the date hypothesis. The
-   simulation runs 1,500 experiments per cell with 1,000 permutations each,
-   against the design's 10,000, so a size estimate near 0.05 carries a
-   standard error of about 0.006.
+   0.057, power 0.991 under the date hypothesis and 0.989 under byte
+   sensitivity; mean TVD(T, M) 0.098 under the null and 0.252 under the date
+   hypothesis. The simulation runs 1,500 experiments per cell with 1,000
+   permutations each, against the design's 10,000, so a size estimate near
+   0.05 carries a standard error of about 0.006.
 
 8. Gate, pinned. Within each item the 2K labels T and F are permuted over
    the positions the shuffle gave the labels, S_F = the sum over items of
@@ -289,8 +319,8 @@ not that the date acts.
    A main rejection with p_F below 0.05 is read as prompt-byte sensitivity:
    the date value is not isolated from the prompt bytes, and the 2026-12-18
    reading stays boundary-keyed with the mechanism open. The simulation puts
-   the gate's rejection rate at 0.038 under the null, 0.049 under
-   the date hypothesis and 0.945 under byte sensitivity.
+   the gate's rejection rate at 0.038 under the null, 0.049 under the date
+   hypothesis and 0.945 under byte sensitivity.
 
 9. Descriptive, no decision rides on these lines. TVD(M, P) per item: a
    response to the contradiction that ignores the direction of the
@@ -318,17 +348,21 @@ not that the date acts.
     item 7 covers only the case where a stated date acts like a change of
     day.
 
-11. Window, abort and repeat. A run is complete when all 1,000 calls
-    returned before 17:00 UTC and every call echoed gpt-5.6-terra. A run
-    that passes 16:59:00 UTC before the last call, that fails on a
-    non-retryable status or exhausted retries (rule 2's handling), or that
-    has a call echoing an id other than gpt-5.6-terra, or no id (rule 3; the
-    call is still counted and the echo tallied), is void: the run's line is
-    still written, marked void with the reason, and a void run never counts.
-    The run that counts is the first complete one. At most three attempts
-    are made, the later attempts on weekdays within ten weekdays of the
-    first; the call ceiling is 3,000 (three attempts of 1,000) and the spend
-    1,000 if the first attempt completes. A third void attempt, or the tenth
+11. Window, abort and repeat. A run is complete when every one of the 1,000
+    calls was issued before 16:59:00 UTC, returned before 17:00:00 UTC and
+    echoed gpt-5.6-terra, on a day item 1 does not exclude. A run that is
+    not complete is void: a run whose 1,000th call was not issued before
+    16:59:00 UTC or whose last call had not returned by 17:00:00 UTC, a run
+    that fails on a non-retryable status or exhausted retries (rule 2's
+    handling), a run with a call echoing an id other than gpt-5.6-terra, or
+    no id (rule 3; the call is still counted and the echo tallied), or a run
+    launched on a day whose probe_task.log shows the gpt arm's probe or
+    rerun still running at 16:00 UTC (item 1). A void run's line is still
+    written, marked void with the reason, and a void run never counts. The
+    run that counts is the first complete one. At most three attempts are
+    made, the later attempts on weekdays within ten weekdays of the first;
+    the call ceiling is 3,000 (three attempts of 1,000) and the spend 1,000
+    if the first attempt completes. A third void attempt, or the tenth
     weekday after the first attempt without a complete run, ends Design S,
     reported incomplete under REPORTING_COMMITMENT.md, and the script
     refuses further runs. An item-condition cell with no parsed sample has
@@ -338,8 +372,9 @@ not that the date acts.
     run, complete or void, with run_id stated_<utc_date>_<HHMMSS>, utc_date,
     started, finished, k, order_seed 20261219, the five condition lines as
     sent, calls, unparsed, missing_echo, echo, fingerprints, service_tiers,
-    cached_tokens per condition, latency_median_s, items as {item: {T, M, P,
-    F, Y: {A, B, C, D}}}, complete, void and void_reason; raw rows in
+    cached_tokens and prompt_tokens, each tallied per condition,
+    latency_median_s, items as {item: {T, M, P, F, Y: {A, B, C, D}}},
+    complete, void and void_reason; raw rows in
     probe/gpt_straddle/rows/stated_<utc_date>.jsonl, gitignored; one commit
     per run by pathspec on the branch gpt-straddle.
 
@@ -388,32 +423,39 @@ keeps raw rows gitignored, commits one counts-only line per burst or run,
 refuses outside the windows above and after the night count, horizon or
 attempt cap, and prints the evaluations; the dated notes decide. Nothing
 runs until the script and probe/tests/test_gpt_straddle_followups.py are on
-main and the same blob is on gpt-straddle, the path pull request 31 took;
-the first Design R night is the first night after that. For Design R the
-script imports from gpt_straddle.py the request path (model_cfg,
-request_for, post_with_headers, call_item, covariates), tvd, sign_flip_p,
-read_jsonl, append_jsonl, commit_and_push and the branch guard. The slots,
-windows, slot order, night assignment, deadline, usability (a 0005 or 0030
-burst started after the night's midnight, a 2340 burst finished before that
-midnight), counts-line builder, refusal against reversed_bursts.jsonl,
-paths, night count, horizon, seed 20261218 and commit trailer are the
-script's own, since the imported versions are keyed to the 23:15 slot set
-and would mark every 00:30 burst unusable. summarize_burst is not imported:
-summarize_burst stamps usability through the old slot set and fixes
-completeness against K=20 and the old items. For Design S the script builds
-each request as build_request with the arm, the prefixed prompt of item 3
-and the key, since request_for fixes baseline_prompt(item) and call_item
-writes a slot and a night, and uses a row builder with the condition in
-place of slot and night and a counts line at K=40. The test file pins the
-windows, the night assignment of the 00:05 and 00:30 bursts, the 00:30
-refusal rule, the 23:56:00 stop, the shuffled order of Design S, the
-statistics and the seeds. UTC governs every window and deadline; the Eastern
-times in the present note are the Task Scheduler entries and are exact until
-2027-03-14, when daylight time moves the tasks an hour earlier in UTC and
-the script's windows do not move. The rules of
-GPT_STRADDLE_RULES_2026-12-05.md apply with the slots, windows, deadlines,
-record files and seeds changed as above, and where the present note is
-silent the rules note governs.
+main through a pull request from a working branch and main has then been
+merged into gpt-straddle by hand, so that the same blob is on both branches,
+as the script of pull request 31 is; the first Design R night is the first
+night after that. For Design R the script imports from gpt_straddle.py the
+request path (model_cfg, request_for, post_with_headers, call_item,
+covariates), tvd, sign_flip_p, read_jsonl, append_jsonl, the git helper and
+the branch guard. The slots, windows, slot order, night assignment,
+deadline, usability (a 0005 or 0030 burst started after the night's
+midnight, a 2340 burst finished before that midnight), counts-line builder,
+refusal against reversed_bursts.jsonl, paths, night count, horizon and seed
+20261218 are the script's own, since the imported versions are keyed to the
+23:15 slot set and would mark every 00:30 burst unusable. The commit step is
+the script's own as well, on the pattern of commit_and_push (git add by
+pathspec, one commit, push to origin gpt-straddle, a failed push leaving the
+commit local), with the trailer "Automated by
+probe/scripts/gpt_straddle_followups.py; counts only.", since the imported
+commit_and_push writes the gpt_straddle.py trailer as a literal.
+summarize_burst is not imported: summarize_burst stamps usability through
+the old slot set and fixes completeness against K=20 and the old items. For
+Design S the script builds each request as build_request with the arm, the
+prefixed prompt of item 3 and the key, since request_for fixes
+baseline_prompt(item) and call_item writes a slot and a night, and uses a
+row builder with the condition in place of slot and night and a counts line
+at K=40. The test file pins the windows, the night assignment of the 00:05
+and 00:30 bursts, the usability rule of item 2 for all three slots, the
+fifteen-minute deadline of the 00:30 burst, the 00:30 refusal rule, the
+23:56:00 stop, the shuffled order of Design S, the statistics and the seeds.
+UTC governs every window and deadline; the Eastern times in the present note
+are the Task Scheduler entries and are exact until 2027-03-14, when daylight
+time moves the tasks an hour earlier in UTC and the script's windows do not
+move. The rules of GPT_STRADDLE_RULES_2026-12-05.md apply with the slots,
+windows, deadlines, record files and seeds changed as above, and where the
+present note is silent the rules note governs.
 
 ## Scheduling
 
@@ -430,14 +472,18 @@ is not edited in place (probe/monitor/README.md: /Change converts the task
 to stored-credential mode), so the old tasks are deleted and the new tasks
 created. The new tasks are created only after main, carrying the new script,
 has been merged into gpt-straddle by hand; the data branch sits at dbc248d
-plus the data commits, and the script itself never merges. Design S is a
-one-shot task or a hand launch inside the start window, as item 1 says. A
-Part B task left in place refuses under rule 6 or the Step 0 three-day rule
-before any call or git write, so the shared minutes at 18:40, 19:05 and
-19:30 cost interleaved lines in task.log and nothing else; bursts.jsonl and
-step0.jsonl receive no line either way.
+plus the data commits, and the script performs no merge, rebase or
+force-push, as gpt_straddle.py performs none. Design S is a one-shot task or
+a hand launch inside the start window, as item 1 says. A Part B task left in
+place refuses under rule 6 or the Step 0 three-day rule before any call or
+git write, so the shared minutes at 18:40, 19:05 and 19:30 cost interleaved
+lines in task.log and nothing else; bursts.jsonl and step0.jsonl receive no
+line either way.
 
 ## Reproducibility
+
+Both outputs below are reproduced byte for byte, so their lines run past the
+76-character wrap of the prose by design.
 
 Design R, the committed simulation re-run on 2026-12-18:
 
