@@ -71,7 +71,8 @@ aside under rule 5. The first five complete usable nights are therefore
 The evaluation ran once, with no overrides, at 2026-12-18T17:53:09Z, from
 the data worktree on the branch gpt-straddle at 1879a21, with
 probe/scripts/gpt_straddle.py at blob 51cd8c9, the blob on origin/main. The
-command, then the complete output:
+command, then the complete output, reproduced byte for byte, so the
+output's lines run past the 76-character wrap of the prose by design:
 
     python probe/scripts/gpt_straddle.py evaluate
 
