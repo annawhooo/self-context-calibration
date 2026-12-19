@@ -148,8 +148,8 @@ Design R item 5 read on the record are context and decide nothing.
    is reported beside the simulated same-state mean 0.14 and between-state
    mean 0.27 at K=20, as Part B did; a pair is at the same-state level when
    the pair's mean is below 0.205, the midpoint of the two simulated means,
-   and at the between-day level otherwise, a threshold the operator confirms
-   or changes before the merge. A rejection on the side e above zero: the
+   and at the between-day level otherwise, a threshold the operator
+   confirmed on 2026-12-18. A rejection on the side e above zero: the
    boundary effect survives the reversal of burst order; the third-burst
    explanation is retired by Design R and the first-burst explanation by
    Part B. A rejection on the side e below zero: the second pair exceeds the
@@ -289,10 +289,9 @@ Design R item 5 read on the record are context and decide nothing.
    change of bytes re-dealing the state. Pair levels in Design S are read
    against the K=40 simulated means of stated_date_power_sim.py, 0.098 for
    one state and 0.252 for two, with the midpoint 0.175 as the line between
-   the same-state and between-day levels, a threshold the operator confirms
-   or changes before the merge, as with the 0.205 of Design R; the levels
-   are descriptive, and the decision of item 7 rides on the test and the
-   gate alone.
+   the same-state and between-day levels, a threshold the operator confirmed
+   on 2026-12-18, as with the 0.205 of Design R; the levels are descriptive,
+   and the decision of item 7 rides on the test and the gate alone.
 
 7. Decision. A rejection, with the gate of item 8 passed: the date value in
    the prompt moves the five items' judgment within one day. The result
